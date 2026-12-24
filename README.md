@@ -38,13 +38,48 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-the-nextjs-auth-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-nextjs-auth-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-clerk-and-auth0) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What the Next.js auth starter does
+## What the Next.js auth starter solves
+
+Ten apps should not have ten login forms. Each copy ages on its own, and a stranger needs only the weakest of them. Cloud sign-in solves this by taking the list of your customers to itself and counting heads for the invoice. This service keeps one entry for all apps, on your machine, with no counter.
+
+A pottery studio shows its timetable to everybody, opens booking to students and keeps the payments for the owner and the bookkeeper. Three pages ask one service, and the bookkeeper's role is changed in one place.
+
+## What is new
+
+- **The login is outside the apps.** An agent may rewrite a shop from top to bottom and never touch the way people enter it.
+- **One person, many apps, and borders where you want them.** Apps of a project share people; an app made separate has its own circle in the same service.
+- **Try first, register later.** A guest is a real record, limited by address and by total number.
+
+## Why every Fractera server has it
+
+A machine with two sign-ins has none, because the weaker one lets everybody through. The node therefore has a single entry that starts first and never sleeps, and the panel itself stands behind it.
+
+## What is inside
+
+- Entry and sessions: NextAuth 5 beta, Next.js 16.2. E-mail with a password; Google and a link by e-mail when you add keys.
+- Accounts: SQLite, better-sqlite3 11. One file on your disk, nothing leaves the computer.
+- Roles: one list in the code. 14 roles and a guest, checked on the server.
+- Single sign-on: one-time code and a ticket. An app on its own domain recognises the same person.
+- Guest guard: limits before the database. 5 guests an hour from one address, 5,000 in all.
+- Forms: 82 languages in the build. The browser's language is chosen, no request for a translation.
+
+## Input and output
+
+| Request | It takes | It returns |
+|---|---|---|
+| `GET /api/session` | the visitor's cookie | the person and the roles, or 401 |
+| `GET /api/session/verify` | a session token | whether it is valid, for another service |
+| `POST /api/auth/exchange` | a one-time code | a ticket for an app on its own domain |
+| `GET /api/auth/methods` | nothing | the ways to sign in that are switched on |
+| `PATCH /api/admin/users/<id>` | new roles, administrator only | the changed account |
+
+## What you get
 
 - **One door for all.** A person signs in once, and every app of the node knows them.
 - **Roles.** 14 roles and guest access. You open a page to the roles you choose, and the server refuses the rest.
@@ -53,7 +88,20 @@
 - **Own domains.** An app on its own domain uses the same sign-in through a one-time code.
 - **82 languages.** The forms speak the language of the browser.
 
-For example: a pottery studio shows its timetable to everybody, opens booking to students and keeps the payments for the owner and the bookkeeper. Three pages ask one service, and the bookkeeper's role is changed in one place.
+## Compared with Clerk and Auth0
+
+|  | This starter | Clerk | Auth0 |
+|---|---|---|---|
+| Where the accounts are | your computer | Clerk's cloud | Auth0's cloud |
+| Free of charge | without a limit | 50,000 users per app | 25,000 active users |
+| Paid plans | none | from $20 a month | from $35 a month |
+| Roles | 14 ready ones | in the service | per organization, in the paid plan |
+| Second factor | no | in the paid plan | in the paid plan |
+| Depends on another company's servers | no | yes | yes |
+
+The facts about the others are from their own pages, 24 December 2026.
+
+Need a second factor, passkeys or papers for an auditor? Clerk and Auth0 have them today, and Keycloak offers them on your own server.
 
 ## How it works
 
