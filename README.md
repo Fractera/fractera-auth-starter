@@ -60,6 +60,12 @@ A pottery studio shows its timetable to everybody, opens booking to students and
 
 A machine with two sign-ins has none, because the weaker one lets everybody through. The node therefore has a single entry that starts first and never sleeps, and the panel itself stands behind it.
 
+## Claude Code lives inside: finish it for yourself
+
+It signs people in as it is, and it is meant to be changed. The folder has its own Claude Code agent: ask for password recovery, for a second factor or for another provider, and it writes that part for you.
+
+Tell it what you want in its Telegram bot, in plain words. It works only in the folder of this service and shows a preview, and you accept or refuse. A Claude subscription is needed, programming skills are not.
+
 ## What is inside
 
 - Entry and sessions: NextAuth 5 beta, Next.js 16.2. E-mail with a password; Google and a link by e-mail when you add keys.
