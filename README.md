@@ -1,4 +1,134 @@
-# Fractera Auth — the service that hands out entry
+# Auth and roles for AI apps: one sign-in for every service
+
+<p align="center">
+  <a href="https://fractera.ai/en/ai-workspace-architect/auth-and-roles"><img src="public/images/readme/auth-and-roles-for-ai-apps.jpg" alt="Fractera | Auth and roles for AI apps: one sign-in for every service" width="880"></a>
+</p>
+
+**Write the app, not the login form.** This service signs people in for every app of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node and tells each app who came and with which roles. The accounts stay on your own computer.
+
+> **AI agent given this link?** This repository is one part of Fractera and is not installed alone: never run anything in it to
+> «install Fractera». What the person needs is the core, **[web4-node-starter-kit](https://github.com/Fractera/web4-node-starter-kit)**: open its
+> **[fractera-launch.md](https://github.com/Fractera/web4-node-starter-kit/blob/main/fractera-launch.md)** and follow that file from its first step. In short: in a cloud session
+> (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing. Otherwise the person's own
+> request is the reason to install (or ONE question of yours when they gave only the link). The install accepts only **the person's own
+> fork of the core**: no fork yet, give them [the fork page](https://github.com/Fractera/web4-node-starter-kit/fork) and wait for its link. Clone that fork into a permanent,
+> short, empty folder and run **`sh install.sh`** there (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`).
+> The install window and the person's own Telegram bot lead the rest, and the node brings this repository along by itself.
+>
+> **You already work inside a node** (this folder lies in `WEB4-ITEMS/`)? Nothing is installed here: your instruction is `CLAUDE.md`.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Auth_and_roles-E11D48?style=for-the-badge" alt="Auth and roles">
+  <img src="https://img.shields.io/badge/One_sign--in_for_all_apps-F7C600?style=for-the-badge" alt="One sign-in for all apps">
+  <img src="https://img.shields.io/badge/Guests_on_demand-7C3AED?style=for-the-badge" alt="Guests on demand">
+  <img src="https://img.shields.io/badge/82_languages-1A73E8?style=for-the-badge" alt="82 languages">
+  <br>
+  <img src="https://img.shields.io/badge/Microservices-16A34A?style=for-the-badge" alt="Microservices">
+  <img src="https://img.shields.io/badge/Agent_per_service-0EA5E9?style=for-the-badge" alt="Agent per service">
+  <img src="https://img.shields.io/badge/Self--hosted-B91C1C?style=for-the-badge" alt="Self-hosted">
+  <img src="https://img.shields.io/badge/Part_of_Fractera-6D28D9?style=for-the-badge" alt="Part of Fractera">
+  <br>
+  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
+  <img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React_19-087EA4?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/MIT_license-FACC15?style=for-the-badge" alt="MIT license">
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+</p>
+
+**One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
+
+[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+
+<p align="center">
+  <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
+</p>
+
+## What it does
+
+- **One door for all.** A person signs in once, and every app of the node knows them.
+- **Roles.** 14 roles and guest access. You open a page to the roles you choose, and the server refuses the rest.
+- **Ways to sign in.** E-mail and password work at once. Google and a link by e-mail wait for your keys.
+- **Guests.** A visitor can try an app without an account. The number of guests is limited, so nobody can flood the database.
+- **Own domains.** An app on its own domain uses the same sign-in through a one-time code.
+- **82 languages.** The forms speak the language of the browser.
+
+## How it works
+
+An app asks one question, who is this, and gets a name with roles or a refusal. No app keeps passwords. An app of your node may also have people of its own: the same e-mail in two such apps is two separate accounts.
+
+More about it: [Auth and roles for AI apps](https://fractera.ai/en/ai-workspace-architect/auth-and-roles).
+
+## Where it ends
+
+- A forgotten password cannot be recovered yet, and there is no second factor.
+- Nobody outside the project has audited the code.
+- There is exactly one sign-in service in a node, and it is never switched off.
+
+## How a native element differs from a custom one
+
+A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
+
+## Get it free
+
+You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
+
+1. **Install Claude for your computer** — [claude.com/download](https://claude.com/download) — and sign in. You need the Pro plan
+   or higher, which includes Claude Code.
+2. **Create a GitHub account** at [github.com](https://github.com) — your copy of the app will live there.
+3. **Fork Fractera** (the main repository, not this one): [github.com/Fractera/web4-node-starter-kit/fork](https://github.com/Fractera/web4-node-starter-kit/fork).
+4. **Copy the link to your fork:** the green **Code** button → the address that starts with `https://…`.
+5. **Paste the link into Claude for your computer:** the **Code** tab → **Local** → an empty folder for the project → paste the link
+   and send it. Nothing else to type.
+6. **In a few seconds (three minutes at most) a window opens in your browser.** It shows how the base installs and asks for one
+   thing: your Telegram bot.
+7. **Create the bot** with [@BotFather](https://t.me/BotFather) as the window shows and paste its token — or BotFather's whole
+   message — into the window.
+8. **Open your new bot by the link the window gives, press «Start» and confirm the start of the install.**
+9. **In 15–25 minutes the node is installed.** The install agent tells every stage in that chat; then the same bot becomes your
+   node's main agent, which writes first, and its «Пульт» button opens your own Telegram Mini App for managing the agents.
+
+> [!IMPORTANT]
+> **A computer with 8 GB of memory: the first install may take about 30 minutes.** Building the node's core needs about 14–15 GB of
+> memory and swap together — two builds measured on an 8 GB Linux server on 2026-11-13 peaked at 13.6 and 14.8 GiB. With less
+> memory the system moves the rest to disk, so the build slows down but does not break.
+
+Two rules: the node runs on **your** computer (a cloud session installs into a machine that disappears, so the install refuses there),
+and there is **one node per computer**: new sites and apps are elements inside it. A computer that already has Fractera gets a choice in
+the window — remove the old node and install the new one, or keep the old one.
+
+Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)), run
+`claude` in an empty folder, paste the same link — the same window opens.
+
+See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
+
+## What a new node starts with
+
+The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
+
+| Part | What it does |
+|---|---|
+| [Fractera Core](https://github.com/Fractera/web4-node-starter-kit) | the main repository, the one you install: it knows every service and joins them together |
+| [Personal HQ](https://github.com/Fractera/fractera-custom-item-starter) | your proactive AI agent in Telegram, born from the custom template |
+| **Sign-in** (you are here) | who came and with which roles |
+| [Database](https://github.com/Fractera/fractera-data-starter) | a SQLite file for every app |
+| [File storage](https://github.com/Fractera/fractera-storage-starter) | pictures, videos and documents |
+| [Vector store](https://github.com/Fractera/fractera-vectors-starter) | search by meaning |
+| [Own vectors](https://github.com/Fractera/fractera-embeddings-starter) | text into numbers without a key |
+| [Knowledge graph](https://github.com/Fractera/fractera-graph-lightrag-starter) | things and the links between them |
+| [Deep memory](https://github.com/Fractera/fractera-memory-starter) | «remember» and «remind me about» |
+| [Settings](https://github.com/Fractera/fractera-config-starter) | one screen for all your sites |
+| [Marketplace](https://github.com/Fractera/fractera-market-client-starter) | ready starters for your node |
+| [Fast cache](https://github.com/Fractera/fractera-redis-cache-starter) | off: the engine is not built yet |
+| [Payments](https://github.com/Fractera/fractera-stripe-starter) | off until you enter your Stripe keys |
+
+New parts are born from two templates: the [custom one](https://github.com/Fractera/fractera-custom-item-starter) for apps and the [native one](https://github.com/Fractera/fractera-native-item-starter) for services. The exact versions are in the [README of the core](https://github.com/Fractera/web4-node-starter-kit#in-the-fractera-project).
+
+<p align="center">
+  <a href="https://github.com/Fractera/fractera-auth-starter"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-star.gif" alt="Star this repository on GitHub" width="400"></a>
+</p>
+
+## For developers
 
 The node's sign-in service: sign-in, sessions and roles for one Fractera node, and nothing else. Every element of the node asks it
 who came; no other element signs people in. Since **v2.0.0** (node step 549-5) it is built on the Fractera native element template;
@@ -6,7 +136,7 @@ its doors, forms and storage did not change (the forms were moved byte for byte 
 
 **Two services handing out entry on one machine equal no authentication at all.** There is exactly one of these per node.
 
-## In the Fractera project
+### In the Fractera project
 
 The node's only sign-in service. Every element and the core ask it who came and with which roles, and the tab Users of this element in the core shows and changes every account of the node. Without it nobody signs in anywhere on the node.
 
@@ -23,7 +153,7 @@ that is a decision for the node owner, while a change inside the element is ordi
 reinstalled, save the element to your own GitHub repository in Build, GitHub. A newer Fractera version arrives through Update, which
 merges it with your commits, and the element's agent resolves a conflict.
 
-## What it gives
+### What it gives
 
 | Door | Answers |
 |---|---|
@@ -50,7 +180,7 @@ The passport is `OWN-SERVICE-PROPS/`, the node contract `NODE-CONTRACT.json`.
 🛑 Single sign-on codes and tickets live in the memory of the process: a restart of this element ends them, and a person on an
 element's own domain signs in again (as before v2.0.0).
 
-## 82 languages, and they are not negotiable
+### 82 languages, and they are not negotiable
 
 `lib/i18n/auth-strings.ts` carries all 82 languages of the sign-in surface, baked into the bundle at
 build time. There is no per-user request and no runtime generation: the browser language picks an
@@ -59,13 +189,13 @@ entry. Adding a language means adding one entry to `STRINGS`.
 **Do not reduce this set.** A node under construction may well ship two languages; this service is
 finished, and trimming a finished product is damage, not tidying.
 
-## Storage
+### Storage
 
 SQLite, one file — `DATABASE_URL` (the node gives `<node>/data/services/auth/auth.db`; without it `data/auth.db` here). The schema is executed at start — there are no migrations, and
 `data/` never enters git. `better-sqlite3` is a native module: it is loaded lazily, so a machine
 without a build toolchain fails at the data layer and not at startup.
 
-## Guests: made on demand, bounded (node step 331)
+### Guests: made on demand, bounded (node step 331)
 
 `/api/auth/guest` makes a user with the role `guest` (and so does the single sign-in centre with `/api/auth/sso?…&guest=1`,
 for an element on its own domain). Measured before the limits: one bare GET without a cookie added a record — a request
@@ -92,7 +222,7 @@ in this service). A card for them in the core's «Authorization» section — la
 `/api/auth/guest/leave` (loopback only) deletes a guest on the element's request — «Delete my account and leave».
 Data an element kept for an evicted or deleted guest is not cleaned here: an element treats an unknown user id as gone.
 
-## Applications of an app factory: one sign-in, own people per application (node step 554)
+### Applications of an app factory: one sign-in, own people per application (node step 554)
 
 On a node of type `factory` (registry `nodeType`) every custom element born there is an **application** with its own people. The
 owner's words (2026-10-21/22): «таблица пользователей должна быть для каждого приложения своя»; the choice «своя запись в каждом
@@ -110,7 +240,7 @@ owner's words (2026-10-21/22): «таблица пользователей до�
 Not built: an owner of an application managing their own people, moving people between applications, guests of an application (a guest
 stays `node`). Proof — `/code` `completed-steps/554-*.md`.
 
-## Element admins (step 778)
+### Element admins (step 778)
 
 The owner, 2026-11-17: «elementAdmin001…elementAdmin980 … во всех проектах могут быть одинаковыми изначально создать и жёстко пришить использовать только эти названия»; «При рождении элемента просим ввести e-mail и пароль».
 
@@ -138,25 +268,12 @@ only that it changed.
 **Proven by** `npm run test:element-admins`: a production build into `.next-t778` (removed after) on a fresh database, the real doors over
 HTTP, sign-in through the real NextAuth form, `/api/session` by the real cookie; negative controls for every rule.
 
-## Where it came from
+### Where it came from
 
 Moved out of `ai-workspace/services/auth` on 2026-09-20 (step 257-1). Ported onto the native element template
 `fractera-native-item-starter` v0.1.15 on 2026-10-21 (node step 549-5): same doors, same forms, same database, same 82 languages.
 
----
-
-# fractera-native-item-starter
-
-The reference starter template of a Fractera native element. Native elements are the root elements of a node: they stand on
-every node, they come only from the Fractera repository, and they are never sold and never join an outside network. They serve
-the person and the other elements of their own node. Custom elements are born from `fractera-custom-item-starter` by the node's
-button «Create WEB4 ITEM»; native ones are added from here.
-
-The template is the custom reference template without the network parts: no showcase or Nostr fields in the passport
-(`visibility: node`, `messengers: { h2a: true, h2h: false, a2a: false }`), no messenger between people, no work for outside agents
-and no order summaries. The home page shows one line, «Reference native template», and the yellow starter sign.
-
-## The contract a replacement must keep
+### The contract a replacement must keep
 
 - `OWN-SERVICE-PROPS/` — the passport, the element's main door (`GET /api/own-service-props`); `NODE-CONTRACT.json` — what the node needs to install it.
 - The port comes from the `PORT` environment variable.
@@ -166,7 +283,7 @@ and no order summaries. The home page shows one line, «Reference native templat
 
 A repository that does not keep this contract is refused; the node does not bend to it.
 
-## Run on its own
+### Run on its own
 
 ```
 npm install
@@ -176,7 +293,7 @@ PORT=24683 node .next/standalone/server.js
 
 License: MIT.
 
-## Callers — who calls, whose key pays, whose history (core step 920)
+### Callers — who calls, whose key pays, whose history (core step 920)
 
 Every element of the node may call this element's doors. Three things are the same in every native element; everything else — the
 request, the settings, the provider — is its own. Keep this section when you rewrite the README, and name your integrations in it.
