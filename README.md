@@ -1,7 +1,7 @@
-# Auth and roles for AI apps: one sign-in for every service
+# Next.js auth starter: self-hosted sign-in with 14 roles for all your apps
 
 <p align="center">
-  <a href="https://fractera.ai/en/ai-workspace-architect/auth-and-roles"><img src="public/images/readme/auth-and-roles-for-ai-apps.jpg" alt="Fractera | Auth and roles for AI apps: one sign-in for every service" width="880"></a>
+  <a href="https://fractera.ai/en/starters/auth"><img src="public/images/readme/auth-starter.jpg" alt="Fractera | Next.js auth starter: self-hosted sign-in with 14 roles for all your apps" width="880"></a>
 </p>
 
 **Write the app, not the login form.** This service signs people in for every app of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node and tells each app who came and with which roles. The accounts stay on your own computer.
@@ -38,13 +38,13 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it does](#what-the-nextjs-auth-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What it does
+## What the Next.js auth starter does
 
 - **One door for all.** A person signs in once, and every app of the node knows them.
 - **Roles.** 14 roles and guest access. You open a page to the roles you choose, and the server refuses the rest.
@@ -53,11 +53,13 @@
 - **Own domains.** An app on its own domain uses the same sign-in through a one-time code.
 - **82 languages.** The forms speak the language of the browser.
 
+For example: a pottery studio shows its timetable to everybody, opens booking to students and keeps the payments for the owner and the bookkeeper. Three pages ask one service, and the bookkeeper's role is changed in one place.
+
 ## How it works
 
 An app asks one question, who is this, and gets a name with roles or a refusal. No app keeps passwords. An app of your node may also have people of its own: the same e-mail in two such apps is two separate accounts.
 
-More about it: [Auth and roles for AI apps](https://fractera.ai/en/ai-workspace-architect/auth-and-roles).
+The same starter told at length, with a call you can copy: [Next.js auth starter](https://fractera.ai/en/starters/auth). The idea behind it: [Auth and roles for AI apps](https://fractera.ai/en/ai-workspace-architect/auth-and-roles).
 
 ## Where it ends
 
