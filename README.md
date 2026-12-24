@@ -60,7 +60,7 @@ A pottery studio shows its timetable to everybody, opens booking to students and
 
 A machine with two sign-ins has none, because the weaker one lets everybody through. The node therefore has a single entry that starts first and never sleeps, and the panel itself stands behind it.
 
-## Claude Code lives inside: finish it for yourself
+## A Claude Code agent lives inside: finish it for yourself
 
 It signs people in as it is, and it is meant to be changed. The folder has its own Claude Code agent: ask for password recovery, for a second factor or for another provider, and it writes that part for you.
 
