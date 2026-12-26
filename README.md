@@ -44,9 +44,13 @@
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
+<img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the Next.js auth starter solves">
+
 ## What the Next.js auth starter solves
 
 Ten apps should not have ten login forms. Each copy ages on its own, and a stranger needs only the weakest of them. Cloud sign-in solves this by taking the list of your customers to itself and counting heads for the invoice. This service keeps one entry for all apps, on your machine, with no counter.
+
+<br clear="left">
 
 A pottery studio shows its timetable to everybody, opens booking to students and keeps the payments for the owner and the bookkeeper. Three pages ask one service, and the bookkeeper's role is changed in one place.
 
@@ -56,13 +60,21 @@ A pottery studio shows its timetable to everybody, opens booking to students and
 - **One person, many apps, and borders where you want them.** Apps of a project share people; an app made separate has its own circle in the same service.
 - **Try first, register later.** A guest is a real record, limited by address and by total number.
 
+<img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">
+
 ## Why every Fractera server has it
 
 A machine with two sign-ins has none, because the weaker one lets everybody through. The node therefore has a single entry that starts first and never sleeps, and the panel itself stands behind it.
 
+<br clear="left">
+
+<img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">
+
 ## A Claude Code agent lives inside: finish it for yourself
 
 It signs people in as it is, and it is meant to be changed. The folder has its own Claude Code agent: ask for password recovery, for a second factor or for another provider, and it writes that part for you.
+
+<br clear="left">
 
 Tell it what you want in its Telegram bot, in plain words. It works only in the folder of this service and shows a preview, and you accept or refuse. A Claude subscription is needed, programming skills are not.
 
@@ -109,9 +121,13 @@ The facts about the others are from their own pages, 24 December 2026.
 
 Need a second factor, passkeys or papers for an auditor? Clerk and Auth0 have them today, and Keycloak offers them on your own server.
 
+<img align="left" width="150" height="164" src="public/images/readme/auth-and-roles.webp" alt="Fractera | How it works">
+
 ## How it works
 
 An app asks one question, who is this, and gets a name with roles or a refusal. No app keeps passwords. An app of your node may also have people of its own: the same e-mail in two such apps is two separate accounts.
+
+<br clear="left">
 
 The same starter told at length, with a call you can copy: [Next.js auth starter](https://fractera.ai/en/starters/auth). The idea behind it: [Auth and roles for AI apps](https://fractera.ai/en/ai-workspace-architect/auth-and-roles).
 
@@ -121,13 +137,21 @@ The same starter told at length, with a call you can copy: [Next.js auth starter
 - Nobody outside the project has audited the code.
 - There is exactly one sign-in service in a node, and it is never switched off.
 
+<img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">
+
 ## How a native element differs from a custom one
 
 A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
 
+<br clear="left">
+
+<img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">
+
 ## Get it free
 
 You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
+
+<br clear="left">
 
 1. **Install Claude for your computer** — [claude.com/download](https://claude.com/download) — and sign in. You need the Pro plan
    or higher, which includes Claude Code.
@@ -158,9 +182,13 @@ Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/
 
 See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
 
+<img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">
+
 ## What a new node starts with
 
 The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
+
+<br clear="left">
 
 | Part | What it does |
 |---|---|
@@ -370,3 +398,4 @@ settings (not secret) through a door of yours. How to build it — the skill `se
 `describe:publish` (`npm run check:passport`), and `npm run check:callers` (in the prebuild) checks the code: the key has one reader,
 the card and the code agree, a door's outside call is paid through `paidCall` or marked `@owner-call` / `@free-call` with its reason. The code that calls a provider holds the key it calls with: advise a separate key for
 every native element.
+
